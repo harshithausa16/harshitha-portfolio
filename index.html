@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Harshitha A — Healthcare Business Analyst</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+
+  :root{
+
+    --bg:#F5F7F6;
+
+    --bg-alt:#EEF3F1;
+
+    --ink:#0E2A2A;
+
+    --ink-soft:#3D5654;
+
+    --teal:#136F63;
+
+    --teal-deep:#0B4F47;
+
+    --gold:#B8892B;
+
+    --line:#D7E1DD;
+
+    --card:#FFFFFF;
+
+    --max:1080px;
+
+  }
+
+  *{box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+
+    html{scroll-behavior:auto;}
+
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+
+  }
+
+  body{
+
+    margin:0;
+
+    background:var(--bg);
+
+    color:var(--ink);
+
+    font-family:'IBM Plex Sans', sans-serif;
+
+    line-height:1.6;
+
+    -webkit-font-smoothing:antialiased;
+
+  }
+
+  a{color:inherit;}
+
+  :focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
+
+  @media (max-width:600px){.wrap{padding:0 20px;}}
+
+  header.nav{
+
+    position:sticky; top:0; z-index:50;
+
+    background:rgba(245,247,246,0.88);
+
+    backdrop-filter:blur(8px);
+
+    border-bottom:1px solid var(--line);
+
+  }
+
+  .nav-inner{
+
+    display:flex; align-items:center; justify-content:space-between;
+
+    padding:16px 0;
+
+  }
+
+  .nav-inner .mark{
+
+    font-family:'Fraunces', serif; font-weight:600; font-size:1.15rem;
+
+    letter-spacing:0.01em;
+
+  }
+
+  .nav-inner .mark span{color:var(--teal);}
+
+  .nav-links{display:flex; gap:28px; list-style:none; margin:0; padding:0; font-size:0.92rem;}
+
+  .nav-links a{text-decoration:none; color:var(--ink-soft); font-weight:500; transition:color .2s;}
+
+  .nav-links a:hover{color:var(--teal-deep);}
+
+  @media (max-width:640px){.nav-links{gap:16px; font-size:0.82rem;}}
+
+  .hero{padding:88px 0 56px; position:relative;}
+
+  .eyebrow{
+
+    font-family:'IBM Plex Mono', monospace;
+
+    font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase;
+
+    color:var(--teal-deep); margin:0 0 18px;
+
+  }
+
+  h1.name{
+
+    font-family:'Fraunces', serif;
+
+    font-weight:600;
+
+    font-size:clamp(2.6rem, 6vw, 4.4rem);
+
+    line-height:1.02;
+
+    margin:0 0 14px;
+
+    color:var(--ink);
+
+  }
+
+  .role{
+
+    font-size:clamp(1.05rem, 2vw, 1.3rem);
+
+    color:var(--ink-soft);
+
+    max-width:640px;
+
+    margin:0 0 8px;
+
+  }
+
+  .role strong{color:var(--teal-deep); font-weight:600;}
+
+  .location-line{
+
+    font-family:'IBM Plex Mono', monospace;
+
+    font-size:0.85rem; color:var(--ink-soft);
+
+    margin:18px 0 40px;
+
+  }
+
+  .pulse-wrap{width:100%; overflow:hidden; margin:8px 0 44px;}
+
+  .pulse-line{width:100%; height:auto; display:block;}
+
+  .pulse-path{
+
+    stroke:var(--teal);
+
+    stroke-width:2.5;
+
+    fill:none;
+
+    stroke-linecap:round;
+
+    stroke-linejoin:round;
+
+    stroke-dasharray:1200;
+
+    stroke-dashoffset:1200;
+
+    animation:draw 2.4s ease-out forwards;
+
+  }
+
+  @keyframes draw{to{stroke-dashoffset:0;}}
+
+  .pulse-dot{fill:var(--gold);}
+
+  .stats{
+
+    display:grid;
+
+    grid-template-columns:repeat(4, 1fr);
+
+    gap:1px;
+
+    background:var(--line);
+
+    border:1px solid var(--line);
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+    margin-bottom:12px;
+
+  }
+
+  @media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr);}}
+
+  .stat{
+
+    background:var(--card);
+
+    padding:22px 20px;
+
+  }
+
+  .stat .num{
+
+    font-family:'IBM Plex Mono', monospace;
+
+    font-size:1.7rem; font-weight:500; color:var(--teal-deep);
+
+    display:block; margin-bottom:4px;
+
+  }
+
+  .stat .label{
+
+    font-size:0.8rem; color:var(--ink-soft);
+
+  }
+
+  section{padding:64px 0;}
+
+  .section-head{
+
+    display:flex; align-items:baseline; gap:14px; margin-bottom:32px;
+
+  }
+
+  .section-head .idx{
+
+    font-family:'IBM Plex Mono', monospace;
+
+    color:var(--gold); font-size:0.85rem;
+
+  }
+
+  h2{
+
+    font-family:'Fraunces', serif; font-weight:500; font-size:1.9rem; margin:0;
+
+    color:var(--ink);
+
+  }
+
+  .rule{height:1px; background:var(--line); border:none; margin:0;}
+
+  .about-grid{
+
+    display:grid; grid-template-columns:1.5fr 1fr; gap:48px; align-items:start;
+
+  }
+
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr;}}
+
+  .about-grid p{color:var(--ink-soft); font-size:1.03rem; margin:0 0 16px;}
+
+  .focus-card{
+
+    background:var(--card);
+
+    border:1px solid var(--line);
+
+    border-radius:12px;
+
+    padding:24px;
+
+  }
+
+  .focus-card h3{
+
+    font-family:'IBM Plex Mono', monospace;
+
+    font-size:0.78rem; text-transform:uppercase; letter-spacing:0.1em;
+
+    color:var(--teal-deep); margin:0 0 14px;
+
+  }
+
+  .focus-card ul{margin:0; padding:0; list-style:none;}
+
+  .focus-card li{
+
+    display:flex; gap:10px; align-items:flex-start;
+
+    padding:8px 0; border-top:1px solid var(--line); font-size:0.92rem; color:var(--ink);
+
+  }
+
+  .focus-card li:first-child{border-top:none;}
+
+  .focus-card li:before{content:"—"; color:var(--gold); flex-shrink:0;}
+
+  .timeline{position:relative; padding-left:28px;}
+
+  .timeline:before{
+
+    content:""; position:absolute; left:5px; top:6px; bottom:6px; width:2px;
+
+    background:var(--line);
+
+  }
+
+  .role-block{position:relative; margin-bottom:52px;}
+
+  .role-block:last-child{margin-bottom:0;}
+
+  .role-block:before{
+
+    content:""; position:absolute; left:-28px; top:6px;
+
+    width:12px; height:12px; border-radius:50%;
+
+    background:var(--teal); border:3px solid var(--bg);
+
+    box-shadow:0 0 0 2px var(--teal);
+
+  }
+
+  .role-header{
+
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline;
+
+    gap:8px; margin-bottom:6px;
+
+  }
+
+  .role-title{font-family:'Fraunces', serif; font-weight:600; font-size:1.25rem;}
+
+  .role-dates{
+
+    font-family:'IBM Plex Mono', monospace; font-size:0.82rem; color:var(--teal-deep);
+
+    white-space:nowrap;
+
+  }
+
+  .role-company{color:var(--ink-soft); font-size:0.95rem; margin-bottom:16px;}
+
+  .role-company .dot{margin:0 8px; color:var(--gold);}
+
+  .achievements{margin:0; padding:0; list-style:none;}
+
+  .achievements li{
+
+    position:relative; padding-left:20px; margin-bottom:10px;
+
+    color:var(--ink-soft); font-size:0.96rem;
+
+  }
+
+  .achievements li:before{
+
+    content:"▸"; position:absolute; left:0; color:var(--gold);
+
+  }
+
+  .achievements strong{color:var(--ink); font-weight:600;}
+
+  .skill-groups{display:grid; grid-template-columns:repeat(2, 1fr); gap:28px;}
+
+  @media (max-width:680px){.skill-groups{grid-template-columns:1fr;}}
+
+  .skill-group h4{
+
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem;
+
+    text-transform:uppercase; letter-spacing:0.08em; color:var(--teal-deep);
+
+    margin:0 0 12px;
+
+  }
+
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+
+  .chip{
+
+    background:var(--card); border:1px solid var(--line);
+
+    padding:7px 13px; border-radius:100px; font-size:0.86rem; color:var(--ink);
+
+  }
+
+  .edu-card{
+
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+
+    padding:26px 28px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+
+  }
+
+  .edu-card .degree{font-family:'Fraunces', serif; font-size:1.15rem; font-weight:600;}
+
+  .edu-card .school{color:var(--ink-soft); font-size:0.94rem; margin-top:4px;}
+
+  .edu-card .when{
+
+    font-family:'IBM Plex Mono', monospace; font-size:0.85rem; color:var(--teal-deep); align-self:center;
+
+  }
+
+  footer{
+
+    background:var(--teal-deep); color:#EAF3F1; padding:64px 0 40px;
+
+  }
+
+  footer h2{color:#fff;}
+
+  footer .section-head .idx{color:#DDBB6A;}
+
+  .contact-row{
+
+    display:flex; flex-wrap:wrap; gap:28px; margin:28px 0 48px;
+
+  }
+
+  .contact-item{
+
+    font-size:1rem;
+
+  }
+
+  .contact-item .k{
+
+    display:block; font-family:'IBM Plex Mono', monospace; font-size:0.72rem;
+
+    text-transform:uppercase; letter-spacing:0.1em; color:#9FC7C0; margin-bottom:6px;
+
+  }
+
+  .contact-item a{text-decoration:none; color:#fff; border-bottom:1px solid rgba(255,255,255,0.35); padding-bottom:2px;}
+
+  .contact-item a:hover{border-color:#fff;}
+
+  .foot-bottom{
+
+    border-top:1px solid rgba(255,255,255,0.15); padding-top:24px;
+
+    font-size:0.82rem; color:#9FC7C0; font-family:'IBM Plex Mono', monospace;
+
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+
+  }
+
+</style>
+
+</head>
+
+<body>
+
+<header class="nav">
+
+  <div class="wrap nav-inner">
+
+    <div class="mark">Harshitha A<span>.</span></div>
+
+    <ul class="nav-links">
+
+      <li><a href="#about">About</a></li>
+
+      <li><a href="#experience">Experience</a></li>
+
+      <li><a href="#skills">Skills</a></li>
+
+      <li><a href="#education">Education</a></li>
+
+      <li><a href="#contact">Contact</a></li>
+
+    </ul>
+
+  </div>
+
+</header>
+
+<section class="hero">
+
+  <div class="wrap">
+
+    <p class="eyebrow">Healthcare Business Analyst</p>
+
+    <h1 class="name">Harshitha A</h1>
+
+    <p class="role">Turning <strong>clinical workflows</strong> and <strong>Epic system data</strong> into measurable operational improvement — 4+ years bridging clinical, IT, and business teams.</p>
+
+    <p class="location-line">Arlington, Texas, United States · +1 682-227-1900 · harshithausa16@gmail.com</p>
+
+    <div class="pulse-wrap">
+
+      <svg class="pulse-line" viewBox="0 0 1000 80" preserveAspectRatio="none" role="presentation" aria-hidden="true">
+
+        <path class="pulse-path" d="M0,40 L160,40 L190,40 L210,8 L235,72 L258,40 L300,40 L500,40 L525,40 L548,15 L570,65 L592,40 L640,40 L840,40 L865,40 L888,12 L910,68 L932,40 L1000,40"></path>
+
+        <circle class="pulse-dot" cx="235" cy="72" r="3.5"></circle>
+
+        <circle class="pulse-dot" cx="570" cy="65" r="3.5"></circle>
+
+        <circle class="pulse-dot" cx="910" cy="68" r="3.5"></circle>
+
+      </svg>
+
+    </div>
+
+    <div class="stats">
+
+      <div class="stat"><span class="num">4+ yrs</span><span class="label">Healthcare BA experience</span></div>
+
+      <div class="stat"><span class="num">45+</span><span class="label">Clinical &amp; IT stakeholders engaged</span></div>
+
+      <div class="stat"><span class="num">250+</span><span class="label">UAT test scripts executed</span></div>
+
+      <div class="stat"><span class="num">98%</span><span class="label">Pre-go-live defect resolution</span></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="about">
+
+  <div class="wrap">
+
+    <div class="section-head"><span class="idx">01</span><h2>About</h2></div>
+
+    <hr class="rule" style="margin-bottom:32px;">
+
+    <div class="about-grid">
+
+      <div>
+
+        <p>I'm a Healthcare Business Analyst with 4+ years of experience analyzing clinical workflows, gathering business requirements, and delivering technology-driven solutions that improve clinical and operational performance.</p>
+
+        <p>My work centers on Epic/EHR workflow analysis, stakeholder facilitation, and user acceptance testing — translating complex clinical and operational needs into configurations, documentation, and dashboards that teams actually use. I'm equally comfortable in a stakeholder workshop and in SQL, Power BI, or Tableau, building the reporting that lets clinical and operational leaders make faster, better-informed decisions.</p>
+
+        <p>Across specialty care system enhancements, referral and scheduling workflow redesigns, and healthcare data integration initiatives, I've consistently focused on the same outcome: fewer manual steps, cleaner data, and higher user adoption.</p>
+
+      </div>
+
+      <div class="focus-card">
+
+        <h3>Core Focus Areas</h3>
+
+        <ul>
+
+          <li>Epic workflow &amp; module configuration</li>
+
+          <li>Requirements elicitation &amp; BRDs</li>
+
+          <li>UAT &amp; go-live support</li>
+
+          <li>SQL reporting &amp; BI dashboards</li>
+
+          <li>Stakeholder &amp; change management</li>
+
+          <li>Healthcare data privacy &amp; compliance</li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="experience" style="background:var(--bg-alt);">
+
+  <div class="wrap">
+
+    <div class="section-head"><span class="idx">02</span><h2>Experience</h2></div>
+
+    <hr class="rule" style="margin-bottom:44px;">
+
+    <div class="timeline">
+
+      <div class="role-block">
+
+        <div class="role-header">
+
+          <span class="role-title">Healthcare Business Analyst</span>
+
+          <span class="role-dates">Nov 2024 — Present</span>
+
+        </div>
+
+        <p class="role-company">Joerns Healthcare<span class="dot">•</span>Arlington, TX</p>
+
+        <ul class="achievements">
+
+          <li>Partnered with <strong>25+ clinical, operational, and IT stakeholders</strong> to gather and document Epic workflow requirements, improving process efficiency by <strong>20%</strong>.</li>
+
+          <li>Designed and optimized Epic module configurations — templates, scheduling, and referral workflows — cutting appointment processing time by <strong>30%</strong>.</li>
+
+          <li>Developed and executed <strong>150+ test scripts</strong>, achieving a <strong>98% defect resolution rate</strong> before go-live and reducing post-deployment issues by <strong>35%</strong>.</li>
+
+          <li>Authored BRDs, process flows, SOPs, and configuration guides that accelerated end-user training effectiveness by <strong>25%</strong>.</li>
+
+          <li>Built SQL-based reports and interactive Tableau dashboards, cutting manual reporting effort by <strong>40%</strong>.</li>
+
+          <li>Facilitated UAT and post-implementation reviews, sustaining <strong>95% user adoption</strong> of new workflows.</li>
+
+          <li>Supported go-live and optimization for Epic specialty modules, lifting workflow efficiency by <strong>18%</strong> and cutting support tickets by <strong>30%</strong>.</li>
+
+        </ul>
+
+      </div>
+
+      <div class="role-block">
+
+        <div class="role-header">
+
+          <span class="role-title">Healthcare Business Analyst</span>
+
+          <span class="role-dates">May 2021 — Nov 2023</span>
+
+        </div>
+
+        <p class="role-company">Pregna International Ltd<span class="dot">•</span>India</p>
+
+        <ul class="achievements">
+
+          <li>Partnered with <strong>20+ specialty clinicians</strong> and operational teams to document EHR workflows, improving clinical data accuracy by <strong>25%</strong>.</li>
+
+          <li>Elicited and managed <strong>100+ user stories</strong>, requirements, and process maps for clinical documentation initiatives, raising delivery efficiency by <strong>20%</strong>.</li>
+
+          <li>Facilitated requirement workshops and UAT sessions that shortened implementation timelines by <strong>20%</strong>.</li>
+
+          <li>Designed Power BI dashboards and KPI reporting for specialty care performance, reducing manual reporting effort by <strong>35%</strong>.</li>
+
+          <li>Identified workflow improvements that lifted process efficiency by <strong>22%</strong> and enhanced patient engagement.</li>
+
+          <li>Maintained HIPAA-equivalent compliance standards, reducing audit findings by <strong>30%</strong>.</li>
+
+          <li>Supported system integration and data migration, improving data accessibility by <strong>28%</strong>.</li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="skills">
+
+  <div class="wrap">
+
+    <div class="section-head"><span class="idx">03</span><h2>Skills</h2></div>
+
+    <hr class="rule" style="margin-bottom:32px;">
+
+    <div class="skill-groups">
+
+      <div class="skill-group">
+
+        <h4>Healthcare &amp; Workflow</h4>
+
+        <div class="chips">
+
+          <span class="chip">Healthcare Business Analysis</span>
+
+          <span class="chip">EHR / Epic Systems</span>
+
+          <span class="chip">Workflow Optimization</span>
+
+          <span class="chip">HIPAA / Data Privacy Compliance</span>
+
+        </div>
+
+      </div>
+
+      <div class="skill-group">
+
+        <h4>Requirements &amp; Delivery</h4>
+
+        <div class="chips">
+
+          <span class="chip">Requirements Gathering</span>
+
+          <span class="chip">BPMN</span>
+
+          <span class="chip">User Stories &amp; Acceptance Criteria</span>
+
+          <span class="chip">Stakeholder Management</span>
+
+          <span class="chip">UAT</span>
+
+        </div>
+
+      </div>
+
+      <div class="skill-group">
+
+        <h4>Data &amp; Reporting</h4>
+
+        <div class="chips">
+
+          <span class="chip">SQL</span>
+
+          <span class="chip">Power BI</span>
+
+          <span class="chip">Tableau</span>
+
+          <span class="chip">Healthcare Data Analysis</span>
+
+        </div>
+
+      </div>
+
+      <div class="skill-group">
+
+        <h4>Systems</h4>
+
+        <div class="chips">
+
+          <span class="chip">System Integration</span>
+
+          <span class="chip">Data Migration</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section id="education" style="background:var(--bg-alt);">
+
+  <div class="wrap">
+
+    <div class="section-head"><span class="idx">04</span><h2>Education</h2></div>
+
+    <hr class="rule" style="margin-bottom:32px;">
+
+    <div class="edu-card">
+
+      <div>
+
+        <div class="degree">M.S. Applied Statistics and Data Science</div>
+
+        <div class="school">University of Texas at Arlington</div>
+
+      </div>
+
+      <div class="when">January 2025</div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<footer id="contact">
+
+  <div class="wrap">
+
+    <div class="section-head"><span class="idx">05</span><h2>Contact</h2></div>
+
+    <hr class="rule" style="border-color:rgba(255,255,255,0.15); margin-bottom:8px;">
+
+    <div class="contact-row">
+
+      <div class="contact-item">
+
+        <span class="k">Email</span>
+
+        <a href="mailto:harshithausa16@gmail.com">harshithausa16@gmail.com</a>
+
+      </div>
+
+      <div class="contact-item">
+
+        <span class="k">Phone</span>
+
+        <a href="tel:+16822271900">+1 682-227-1900</a>
+
+      </div>
+
+      <div class="contact-item">
+
+        <span class="k">Location</span>
+
+        <span>Arlington, Texas, United States</span>
+
+      </div>
+
+    </div>
+
+    <div class="foot-bottom">
+
+      <span>Harshitha A — Healthcare Business Analyst</span>
+
+      <span>© 2026</span>
+
+    </div>
+
+  </div>
+
+</footer>
+
+</body>
+
+</html>
